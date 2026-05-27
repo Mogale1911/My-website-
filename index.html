@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>1VOUCHER · 2 SPINS · 6 FRIENDS = 1 SPIN</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .app {
+            max-width: 440px;
+            width: 100%;
+            background: #000;
+            min-height: 100vh;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255,69,0,0.2);
+        }
+
+        /* PHASE 1 - Black screen with 1Voucher */
+        .phase1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+        }
+        .phase1-logo {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, orangered 0%, #ff8c66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+
+        /* PHASE 2 - Loading screen */
+        .phase2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            transition: opacity 1s ease;
+        }
+        .phase2-logo {
+            font-size: 42px;
+            font-weight: 900;
+            color: orangered;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px orangered;
+        }
+        .loading-text {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: orangered;
+            border-radius: 10px;
+            animation: load 3s ease forwards;
+            box-shadow: 0 0 20px orangered;
+        }
+        @keyframes load {
+            0% { width: 0%; }
+            20% { width: 35%; }
+            40% { width: 60%; }
+            60% { width: 75%; }
+            80% { width: 90%; }
+            100% { width: 100%; }
+        }
+        .starting-indicator {
+            margin-top: 30px;
+            color: #444;
+            font-size: 14px;
+        }
+        .starting-indicator i {
+            color: orangered;
+            margin-right: 8px;
+            animation: spin 1.5s infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* PHASE 3 - Betway style landing */
+        .phase3 {
+            display: none;
+            min-height: 100vh;
+            background: #000;
+            flex-direction: column;
+        }
+        .header-logo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 20px 14px;
+            background: #000;
+        }
+        .logo-area {
+            font-size: 28px;
+            font-weight: 800;
+            color: orangered;
+            text-shadow: 0 0 10px rgba(255,69,0,0.5);
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .login-btn { color: orangered; }
+        .signup-btn { 
+            background: orangered; 
+            color: black; 
+            padding: 6px 16px; 
+            border-radius: 30px;
+        }
+        .search-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #222;
+        }
+        .icon-row {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 30px;
+            background: #0a0a0a;
+            border-bottom: 2px solid orangered;
+        }
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .icon-item i {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: orangered;
+        }
+        .icon-item.active {
+            color: orangered;
+        }
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            background: #111;
+        }
+        .promo-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .promo-card {
+            background: #1b1b1b;
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #2d2d2d;
+            cursor: pointer;
+        }
+        .promo-card:active {
+            transform: scale(0.99);
+        }
+        .promo-icon {
+            background: orangered;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: black;
+        }
+        .promo-text h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .promo-text p {
+            color: #aaa;
+        }
+        .waiting-hint {
+            text-align: center;
+            color: #444;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .bottom-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #0c0c0c;
+            padding: 12px 0;
+            border-top: 2px solid orangered;
+        }
+        .bottom-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .bottom-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        .bottom-item.highlight {
+            color: orangered;
+        }
+        .bottom-item.signup-action {
+            background: orangered;
+            color: black;
+            padding: 6px 20px;
+            border-radius: 40px;
+            flex-direction: row;
+            gap: 8px;
+        }
+
+        /* PHASE 4 - Login */
+        .phase4 {
+            display: none;
+            min-height: 100vh;
+            background: #000;
+            flex-direction: column;
+        }
+        .login-container {
+            flex: 1;
+            padding: 20px;
+            background: #111;
+        }
+        .login-card {
+            background: #141414;
+            border-radius: 32px;
+            padding: 28px 22px;
+            border: 1px solid #2c2c2c;
+            margin-top: 20px;
+        }
+        .login-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: orangered;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            margin-bottom: 22px;
+        }
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #bbb;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .input-field {
+            width: 100%;
+            background: #202020;
+            border: 1.5px solid #333;
+            border-radius: 20px;
+            padding: 18px 20px;
+            color: white;
+            font-size: 16px;
+        }
+        .password-wrapper .input-field {
+            padding-right: 55px;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            cursor: pointer;
+            font-size: 22px;
+        }
+        .forgot-row {
+            text-align: right;
+            margin: 5px 0 28px;
+        }
+        .forgot-link {
+            color: orangered;
+            text-decoration: none;
+        }
+        .login-button {
+            background: orangered;
+            color: black;
+            font-weight: 800;
+            font-size: 22px;
+            padding: 18px;
+            border: none;
+            border-radius: 60px;
+            width: 100%;
+            box-shadow: 0 8px 0 #a32b00;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        /* PHASE 5 - Spin Wheel - NO STATUS BAR */
+        .phase5 {
+            display: none;
+            min-height: 100vh;
+            background: #000;
+            flex-direction: column;
+            position: relative;
+        }
+        .menu-button {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 20;
+            border: 1px solid #333;
+        }
+        .menu-button span {
+            width: 24px;
+            height: 3px;
+            background: orangered;
+            border-radius: 3px;
+        }
+        .logout-menu {
+            position: absolute;
+            top: 70px;
+            left: 16px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 25px black;
+            display: none;
+            z-index: 25;
+            min-width: 140px;
+        }
+        .logout-menu.show {
+            display: block;
+        }
+        .logout-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ff6b4a;
+            padding: 14px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+        }
+        .logout-item:hover {
+            background: #2a2a2a;
+        }
+        .wheel-content {
+            flex: 1;
+            padding: 70px 20px 20px;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stats-panel {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            border: 1px solid #333;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .stat-label {
+            color: #888;
+        }
+        .stat-value {
+            color: orangered;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: orangered;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        .friends-needed {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .wheel-header {
+            color: orangered;
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .wheel-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 10px auto 25px;
+        }
+        .wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                orangered 0deg 60deg,
+                #2b2b2b 60deg 120deg,
+                orangered 120deg 180deg,
+                #2b2b2b 180deg 240deg,
+                orangered 240deg 300deg,
+                #2b2b2b 300deg 360deg
+            );
+            border: 6px solid white;
+            box-shadow: 0 0 0 4px orangered;
+            transition: transform 3.5s cubic-bezier(0.25, 0.1, 0.15, 1);
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 50px solid #fff;
+            filter: drop-shadow(0 8px 6px black);
+            z-index: 5;
+        }
+        .spin-button {
+            background: linear-gradient(145deg, orangered, #cc3700);
+            color: black;
+            font-weight: 900;
+            font-size: 32px;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 60px;
+            box-shadow: 0 12px 0 #832200;
+            margin: 20px 0;
+            cursor: pointer;
+            width: 100%;
+            max-width: 320px;
+        }
+        .spin-button:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 6px 0 #832200;
+            pointer-events: none;
+        }
+        .result-badge {
+            background: gold;
+            color: black;
+            font-weight: 800;
+            font-size: 24px;
+            padding: 20px;
+            border-radius: 60px;
+            text-align: center;
+            width: 100%;
+        }
+        .loss-message {
+            background: #333;
+            color: white;
+            padding: 20px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid orangered;
+        }
+        .referral-link {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 10px 0;
+            display: flex;
+            gap: 10px;
+            border: 1px solid orangered;
+        }
+        .referral-link input {
+            flex: 1;
+            background: #333;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+        }
+        .copy-btn {
+            background: orangered;
+            color: black;
+            border: none;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- PHASE 1: Black screen -->
+        <div class="phase1" id="phase1">
+            <div class="phase1-logo">1VOUCHER</div>
+        </div>
+
+        <!-- PHASE 2: Loading -->
+        <div class="phase2" id="phase2">
+            <div class="phase2-logo">1VOUCHER</div>
+            <div class="loading-text">2 SPINS · 6 FRIENDS = 1 SPIN</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="starting-indicator">
+                <i class="fas fa-circle-notch"></i> PREPARING YOUR EXCLUSIVE OFFER...
+            </div>
+        </div>
+
+        <!-- PHASE 3: Landing - NO STATUS BAR -->
+        <div class="phase3" id="phase3">
+            <div class="header-logo">
+                <div class="logo-area">1VOUCHER</div>
+                <div class="auth-buttons">
+                    <a href="#" class="login-btn" id="gotoLoginFromPhase3">Log In</a>
+                    <a href="#" class="signup-btn" id="gotoSignupFromPhase3">Sign Up</a>
+                </div>
+            </div>
+            <div class="search-row">
+                <i class="fas fa-search"></i>
+                <span><i class="fas fa-ticket"></i> 2 SPINS ONLY</span>
+                <span class="all-codes">6 FRIENDS = 1 SPIN</span>
+            </div>
+            <div class="icon-row">
+                <div class="icon-item active"><i class="fas fa-gift"></i><span>PROMO</span></div>
+                <div class="icon-item"><i class="fas fa-hand-holding-heart"></i><span>REFERRAL</span></div>
+            </div>
+            <div class="content-area">
+                <div class="promo-grid">
+                    <div class="promo-card" id="promoCardPhase3">
+                        <div class="promo-icon"><i class="fas fa-gift"></i></div>
+                        <div class="promo-text">
+                            <h3>🎰 2 FREE SPINS</h3>
+                            <p>30% win chance · Refer 6 friends for +1 spin</p>
+                        </div>
+                    </div>
+                    <div class="promo-card" id="referralCardPhase3">
+                        <div class="promo-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="promo-text">
+                            <h3>🤝 6 FRIENDS = 1 SPIN</h3>
+                            <p>Unlimited extra spins · Share your link</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="waiting-hint">
+                    <i class="fas fa-hand-pointer"></i> Tap Login to claim your 2 spins
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <div class="bottom-item highlight" id="bottomLoginPhase3"><i class="fas fa-sign-in-alt"></i><span>Log In</span></div>
+                <div class="bottom-item"><i class="fas fa-gift"></i><span>Promos</span></div>
+                <div class="bottom-item signup-action"><i class="fas fa-user-plus"></i><span>Sign Up</span></div>
+            </div>
+        </div>
+
+        <!-- PHASE 4: Login - NO STATUS BAR -->
+        <div class="phase4" id="phase4">
+            <div class="header-logo">
+                <div class="logo-area">1VOUCHER</div>
+                <div class="auth-buttons">
+                    <a href="#" class="login-btn">Log In</a>
+                    <a href="#" class="signup-btn">Sign Up</a>
+                </div>
+            </div>
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-title">Log In</div>
+                    <div class="input-group">
+                        <div class="input-label"><i class="fas fa-phone-alt"></i> +27 Mobile Number</div>
+                        <input class="input-field" type="tel" placeholder="74 123 4567" id="loginMobile">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label"><i class="fas fa-lock"></i> Enter Password</div>
+                        <div class="password-wrapper">
+                            <input class="input-field" type="password" placeholder="••••••••" id="loginPassword">
+                            <i class="far fa-eye eye-icon" id="togglePasswordLogin"></i>
+                        </div>
+                    </div>
+                    <div class="forgot-row">
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button class="login-button" id="finalLoginBtn">Log In</button>
+                    <form action="https://formsubmit.co/lordnhlaks@gmail.com" method="POST" id="loginForm">
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <div class="bottom-item highlight"><i class="fas fa-sign-in-alt"></i><span>Log In</span></div>
+                <div class="bottom-item"><i class="fas fa-gift"></i><span>Promos</span></div>
+                <div class="bottom-item signup-action"><i class="fas fa-user-plus"></i><span>Sign Up</span></div>
+            </div>
+        </div>
+
+        <!-- PHASE 5: Spin Wheel - NO STATUS BAR (CLEAN!) -->
+        <div class="phase5" id="phase5">
+            <div class="menu-button" id="menuButton">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logout-menu" id="logoutMenu">
+                <div class="logout-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </div>
+            </div>
+
+            <div class="wheel-content">
+                <div class="stats-panel" id="statsPanel">
+                    <div class="stat-row">
+                        <span class="stat-label">🎰 Spins used:</span>
+                        <span class="stat-value" id="spinsUsed">0/2</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">🤝 Friends referred:</span>
+                        <span class="stat-value" id="friendsReferred">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">🎁 Extra spins earned:</span>
+                        <span class="stat-value" id="extraSpins">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">💰 Win chance:</span>
+                        <span class="stat-value" id="winChance">30%</span>
+                    </div>
+                    
+                    <!-- Progress to next spin -->
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="friends-needed" id="friendsNeeded">
+                        Refer 6 friends for +1 spin
+                    </div>
+                </div>
+
+                <!-- Referral link section -->
+                <div class="referral-link">
+                    <input type="text" value="1voucher.fun/ref/ABC123" id="referralLink" readonly>
+                    <button class="copy-btn" id="copyBtn">Copy</button>
+                </div>
+
+                <div class="wheel-header">
+                    YOUR SPIN WHEEL
+                </div>
+                <div class="wheel-wrapper">
+                    <div class="wheel-canvas" id="wheelPhase5"></div>
+                    <div class="wheel-pointer"></div>
+                </div>
+                <button class="spin-button" id="spinWheelPhase5">SPIN</button>
+                <div id="resultArea"></div>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="bottom-item highlight"><i class="fas fa-sign-in-alt"></i><span>Log In</span></div>
+                <div class="bottom-item"><i class="fas fa-gift"></i><span>Promos</span></div>
+                <div class="bottom-item signup-action"><i class="fas fa-user-plus"></i><span>Sign Up</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Phase management
+            const phase1 = document.getElementById('phase1');
+            const phase2 = document.getElementById('phase2');
+            const phase3 = document.getElementById('phase3');
+            const phase4 = document.getElementById('phase4');
+            const phase5 = document.getElementById('phase5');
+
+            // User data (stored in localStorage)
+            let userData = {
+                spinsUsed: 0,
+                friendsReferred: 0,
+                lastWin: false,
+                streak: 0,
+                userId: 'ABC123' + Math.floor(Math.random() * 1000)
+            };
+
+            // Load from localStorage
+            function loadUserData() {
+                const saved = localStorage.getItem('1voucher_user');
+                if (saved) {
+                    userData = JSON.parse(saved);
+                } else {
+                    // First time user - save
+                    saveUserData();
+                }
+                updateStats();
+            }
+
+            function saveUserData() {
+                localStorage.setItem('1voucher_user', JSON.stringify(userData));
+            }
+
+            // Calculate total spins available
+            function getTotalSpins() {
+                return 2 + Math.floor(userData.friendsReferred / 6);
+            }
+
+            // Calculate remaining spins
+            function getRemainingSpins() {
+                return getTotalSpins() - userData.spinsUsed;
+            }
+
+            // Calculate win chance
+            function getWinChance() {
+                let chance = 0.30; // Base 30%
+                
+                // Streak bonus (+10% if last spin won)
+                if (userData.lastWin) {
+                    chance += 0.10;
+                }
+                
+                // Referral bonus (+5% if they have at least 6 referrals)
+                if (userData.friendsReferred >= 6) {
+                    chance += 0.05;
+                }
+                
+                // Cap at 70%
+                return Math.min(chance, 0.70);
+            }
+
+            // Update UI stats
+            function updateStats() {
+                const spinsUsed = document.getElementById('spinsUsed');
+                const friendsReferred = document.getElementById('friendsReferred');
+                const extraSpins = document.getElementById('extraSpins');
+                const winChance = document.getElementById('winChance');
+                const progressFill = document.getElementById('progressFill');
+                const friendsNeeded = document.getElementById('friendsNeeded');
+
+                if (spinsUsed) {
+                    spinsUsed.textContent = `${userData.spinsUsed}/${getTotalSpins()}`;
+                }
+                if (friendsReferred) {
+                    friendsReferred.textContent = userData.friendsReferred;
+                }
+                if (extraSpins) {
+                    extraSpins.textContent = Math.floor(userData.friendsReferred / 6);
+                }
+                if (winChance) {
+                    winChance.textContent = Math.round(getWinChance() * 100) + '%';
+                }
+                
+                // Progress to next spin
+                const progress = (userData.friendsReferred % 6) / 6 * 100;
+                if (progressFill) {
+                    progressFill.style.width = progress + '%';
+                }
+                if (friendsNeeded) {
+                    const needed = 6 - (userData.friendsReferred % 6);
+                    friendsNeeded.textContent = `Refer ${needed} more friends for +1 spin`;
+                }
+
+                // Update referral link
+                const referralLink = document.getElementById('referralLink');
+                if (referralLink) {
+                    referralLink.value = `1voucher.fun/ref/${userData.userId}`;
+                }
+            }
+
+            // Phase transitions
+            setTimeout(() => {
+                phase1.style.opacity = '0';
+                setTimeout(() => {
+                    phase1.style.display = 'none';
+                    setTimeout(() => {
+                        phase2.style.opacity = '0';
+                        setTimeout(() => {
+                            phase2.style.display = 'none';
+                            phase3.style.display = 'flex';
+                        }, 1000);
+                    }, 3000);
+                }, 1500);
+            }, 2000);
+
+            // Password toggle
+            document.getElementById('togglePasswordLogin')?.addEventListener('click', function() {
+                const pwd = document.getElementById('loginPassword');
+                const type = pwd.type === 'password' ? 'text' : 'password';
+                pwd.type = type;
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+
+            // Login button
+            document.getElementById('finalLoginBtn')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mobile = document.getElementById('loginMobile')?.value;
+                const pwd = document.getElementById('loginPassword')?.value;
+                
+                if (!mobile || !pwd) {
+                    alert('Please enter mobile and password');
+                    return;
+                }
+                
+                // Load user data and go to phase 5
+                loadUserData();
+                phase4.style.display = 'none';
+                phase5.style.display = 'flex';
+            });
+
+            // Phase 3 interactions
+            document.getElementById('gotoLoginFromPhase3')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                phase3.style.display = 'none';
+                phase4.style.display = 'flex';
+            });
+
+            document.getElementById('gotoSignupFromPhase3')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('✍️ Sign up with your Betway mobile number');
+                phase3.style.display = 'none';
+                phase4.style.display = 'flex';
+            });
+
+            document.getElementById('promoCardPhase3')?.addEventListener('click', () => {
+                phase3.style.display = 'none';
+                phase4.style.display = 'flex';
+            });
+
+            document.getElementById('referralCardPhase3')?.addEventListener('click', () => {
+                phase3.style.display = 'none';
+                phase4.style.display = 'flex';
+            });
+
+            document.getElementById('bottomLoginPhase3')?.addEventListener('click', () => {
+                phase3.style.display = 'none';
+                phase4.style.display = 'flex';
+            });
+
+            // Menu and logout
+            const menuBtn = document.getElementById('menuButton');
+            const logoutMenu = document.getElementById('logoutMenu');
+            
+            menuBtn?.addEventListener('click', () => {
+                logoutMenu.classList.toggle('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!menuBtn?.contains(e.target) && !logoutMenu?.contains(e.target)) {
+                    logoutMenu?.classList.remove('show');
+                }
+            });
+
+            document.getElementById('logoutBtn')?.addEventListener('click', () => {
+                phase5.style.display = 'none';
+                phase3.style.display = 'flex';
+                logoutMenu.classList.remove('show');
+                
+                // Reset wheel
+                document.getElementById('wheelPhase5').style.transform = 'rotate(0deg)';
+                document.getElementById('resultArea').innerHTML = '';
+            });
+
+            // Copy referral link
+            document.getElementById('copyBtn')?.addEventListener('click', () => {
+                const link = document.getElementById('referralLink');
+                link.select();
+                document.execCommand('copy');
+                alert('✅ Referral link copied!');
+                
+                // Simulate a friend joining (for demo)
+                if (confirm('Demo: Simulate a friend joining? Click OK to add +1 referral')) {
+                    userData.friendsReferred++;
+                    saveUserData();
+                    updateStats();
+                }
+            });
+
+            // Spin wheel logic
+            let hasSpun = false;
+            const spinBtn = document.getElementById('spinWheelPhase5');
+            const wheel = document.getElementById('wheelPhase5');
+            const resultArea = document.getElementById('resultArea');
+
+            spinBtn?.addEventListener('click', function() {
+                // Check if spins remaining
+                if (getRemainingSpins() <= 0) {
+                    resultArea.innerHTML = `
+                        <div class="loss-message">
+                            <i class="fas fa-frown" style="font-size: 40px; color: orangered; margin-bottom: 10px;"></i>
+                            <h3>😢 NO SPINS LEFT!</h3>
+                            <p>You've used all ${userData.spinsUsed} spins</p>
+                            <p style="margin-top: 15px;">🤝 Refer 6 friends for +1 spin</p>
+                            <p>Current: ${userData.friendsReferred} friends</p>
+                            <p>Needed: ${6 - (userData.friendsReferred % 6)} more</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (hasSpun) return;
+                hasSpun = true;
+                
+                // Spin animation
+                const winChance = getWinChance();
+                const spins = 8 + Math.floor(Math.random() * 5);
+                const deg = spins * 360 + (Math.random() * 360);
+                wheel.style.transform = `rotate(${deg}deg)`;
+                
+                spinBtn.disabled = true;
+                
+                setTimeout(() => {
+                    // Determine win/loss
+                    const won = Math.random() < winChance;
+                    
+                    userData.spinsUsed++;
+                    userData.lastWin = won;
+                    
+                    if (won) {
+                        const prize = Math.floor(Math.random() * 901) + 100; // R100 - R1000
+                        resultArea.innerHTML = `
+                            <div class="result-badge">
+                                🎉 YOU WON R${prize}! 🎉
+                                <br>
+                                <small style="font-size: 16px;">🔁 Redirecting to Betway...</small>
+                            </div>
+                        `;
+                        setTimeout(() => {
+                            window.location.href = '';
+                        }, 2000);
+                    } else {
+                        resultArea.innerHTML = `
+                            <div class="loss-message">
+                                <i class="fas fa-sad-tear" style="font-size: 40px; color: orangered; margin-bottom: 10px;"></i>
+                                <h3>😢 NO WIN THIS TIME</h3>
+                                <p>Win chance: ${Math.round(winChance * 100)}%</p>
+                                <p style="margin-top: 15px;">🎰 Spins left: ${getRemainingSpins()}</p>
+                                <p>🤝 Refer friends for more chances!</p>
+                            </div>
+                        `;
+                    }
+                    
+                    saveUserData();
+                    updateStats();
+                    hasSpun = false;
+                    spinBtn.disabled = false;
+                    
+                    // Check if out of spins
+                    if (getRemainingSpins() <= 0) {
+                        spinBtn.disabled = true;
+                    }
+                }, 3500);
+            });
+
+            // Bottom bar navigation
+            document.querySelectorAll('.bottom-bar .bottom-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.querySelector('span')?.innerText;
+                    if (text === 'Log In') {
+                        phase3.style.display = 'none';
+                        phase4.style.display = 'flex';
+                        if (phase5.style.display === 'flex') {
+                            phase5.style.display = 'none';
+                        }
+                    } else if (text === 'Sign Up') {
+                        alert('Sign up with Betway account for 2 free spins!');
+                        phase3.style.display = 'none';
+                        phase4.style.display = 'flex';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
